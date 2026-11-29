@@ -1,0 +1,72 @@
+#!/bin/bash
+
+LEPath="$HOME/.local/share/Steam/steamapps/common/Skyrim/mods/"
+SSEPath="$HOME/.local/share/Steam/steamapps/common/Skyrim Special Edition/mods/"
+MO2Path="$HOME/modding/Skyrim/mods/"
+
+modsdir=$1
+if [[ $1 = "" ]]
+then
+    if [[ -d "$MO2Path" ]]
+    then
+        modsdir="$MO2Path"
+    else
+    if [[ -d "$SSEPath" ]]
+    then
+        modsdir="$SSEPath"
+    else
+    if [[ -d "$LEPath" ]]
+    then
+        modsdir="$LEPath"
+    fi
+    fi
+    fi
+fi
+
+if [[ $modsdir = "" ]]
+then
+    echo -e "\033[31;1mERROR: could not find any mods in the common paths:"
+    echo "looked under: $LEPath"
+    echo "looked under: $SSEPath"
+    echo -e "please provide a path to your /mods/ directory.\033[0m"
+    exit -1;
+fi
+
+echo -e "found mod directory in '$modsdir'.\n"
+
+modcount=0
+modlist=($modsdir*)
+
+for dir in "${modlist[@]}"
+do
+    ((++modcount))
+
+    if [[ -d "$dir/Scripts" ]]
+    then
+        scriptcount=$(ls -1q "$dir/Scripts/" | wc -l)
+        if (( scriptcount > 250 ))
+        then
+            echo "$dir has $scriptcount loose scripts."
+        fi
+    fi
+
+    if [[ -d "$dir/meshes" ]]
+    then
+        meshcount=$(ls -1q -R "$dir/meshes/" | rg .nif | wc -l)
+        if (( meshcount > 500 ))
+        then
+            echo "$dir has $meshcount loose meshes."
+        fi
+    fi
+
+    if [[ -d "$dir/sound" ]]
+    then
+        soundcount=$(ls -1q -R "$dir/sound/" | rg .wav | wc -l)
+        if (( soundcount > 500 ))
+        then
+            echo "$dir has $soundcount loose sound files."
+        fi
+    fi
+done
+
+echo -e "\ntotal modcount: $modcount"
