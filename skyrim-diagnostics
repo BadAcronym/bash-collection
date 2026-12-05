@@ -44,25 +44,34 @@ do
     if [[ -d "$dir/Scripts" ]]
     then
         scriptcount=$(ls -1q "$dir/Scripts/" | wc -l)
-        if (( scriptcount > 1000 ))
+        if (( scriptcount > 500 ))
         then
             echo "$dir has $scriptcount loose .pex files."
         fi
     fi
 
-    if [[ -d "$dir/meshes" ]]
+    if [[ -d "$dir/Meshes" ]]
     then
-        meshcount=$(ls -1q -R "$dir/meshes/" | rg .nif | wc -l)
-        if (( meshcount > 2500 ))
+        meshcount=$(ls -1q -R "$dir/Meshes/" | rg .nif | wc -l)
+        if (( meshcount > 1000 ))
         then
             echo "$dir has $meshcount loose .nif files."
         fi
     fi
 
-    if [[ -d "$dir/sound" ]]
+    if [[ -d "$dir/Textures" ]]
     then
-        soundcount=$(ls -1q -R "$dir/sound/" | rg .wav | wc -l)
-        if (( soundcount > 1000 ))
+        textcount=$(ls -1q -R "$dir/Textures/" | rg .dds | wc -l)
+        if (( textcount > 1000 ))
+        then
+            echo "$dir has $textcount loose .dds files."
+        fi
+    fi
+
+    if [[ -d "$dir/Sound" ]]
+    then
+        soundcount=$(ls -1q -R "$dir/Sound/" | rg .wav | wc -l)
+        if (( soundcount > 500 ))
         then
             echo "$dir has $soundcount loose .wav files."
         fi
@@ -71,7 +80,7 @@ do
     if [[ -d "$dir/Sound/Voice" ]]
     then
         fuzcount=$(ls -1q -R "$dir/Sound/Voice" | rg .fuz | wc -l)
-        if (( fuzcount > 1000 ))
+        if (( fuzcount > 500 ))
         then
             echo "$dir has $fuzcount loose .fuz files."
         fi
