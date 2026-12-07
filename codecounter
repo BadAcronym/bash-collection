@@ -18,6 +18,11 @@ cpong/include/                          \
 cpong/clean.ps1                         \
 cpong/run.ps1                           \
 cpong/debug.ps1                         \
+crownsfolly/src/                        \
+crownsfolly/include/                    \
+crownsfolly/clean                       \
+crownsfolly/debug                       \
+crownsfolly/run                         \
 datasurf/src/                           \
 datasurf/include/                       \
 datasurf/clean                          \
