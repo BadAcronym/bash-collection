@@ -1,0 +1,28 @@
+#!/bin/bash
+
+if [[ $1 = "" ]] || [[ $2 = "" ]]
+then
+    echo -e "\033[31;1m\nusage: convert-all png jpg\033[0m"
+    exit 1;
+fi
+
+for file in *$1
+do
+    if [[ ! -f "$file" ]]
+    then
+        continue;
+    fi
+
+    new=$(basename "$file" ".$1")
+    new="$new.$2"
+
+    magick "$file" "$new"
+    if [[ $? != 0 ]] || [[ ! -f "$new" ]]
+    then
+        echo -e "\033[31;1m\nERROR: failed converting $file to $new!\033[0m"
+        exit 1;
+    fi
+
+    echo -e "\033[32;1mSUCCESS: converted $file to $new\033[0m"
+    rm "$file"
+done
